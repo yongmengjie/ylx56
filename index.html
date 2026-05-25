@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中高端医疗险方案对比 — 众民保2026 vs 平安人生免健告</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --blue-900: #1a3a5c;
+  --blue-800: #1e4d8c;
+  --blue-700: #2563eb;
+  --blue-600: #3b82f6;
+  --blue-500: #60a5fa;
+  --blue-400: #93c5fd;
+  --blue-100: #dbeafe;
+  --blue-50: #eff6ff;
+  --green-500: #22c55e;
+  --green-100: #dcfce7;
+  --amber-500: #f59e0b;
+  --amber-100: #fef3c7;
+  --red-500: #ef4444;
+  --red-100: #fee2e2;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-500: #6b7280;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --white: #ffffff;
+  --radius: 12px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.05);
+  --shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, #f0f4ff 0%, #e8f0fe 50%, #f0f4ff 100%);
+  color: var(--gray-800);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+
+/* Header */
+.header {
+  background: linear-gradient(135deg, var(--blue-800), var(--blue-700));
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  color: var(--white);
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-lg);
+}
+.header h1 { font-size: 26px; font-weight: 700; margin-bottom: 8px; letter-spacing: .5px; }
+.header .subtitle { font-size: 15px; opacity: .9; }
+.header .client-info {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  font-size: 14px;
+}
+.header .client-info span { background: rgba(255,255,255,.15); padding: 6px 14px; border-radius: 20px; }
+.header .date { margin-top: 12px; font-size: 13px; opacity: .75; }
+
+/* Section */
+.section { margin-bottom: 28px; }
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--blue-800);
+  margin-bottom: 16px;
+  padding-left: 14px;
+  border-left: 4px solid var(--blue-600);
+}
+
+/* Comparison Cards - 2 column */
+.compare-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 768px) {
+  .compare-row { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.card-header {
+  padding: 18px 20px;
+  font-weight: 700;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.card-header.zhongan { background: linear-gradient(135deg, #1e4d8c, #2563eb); color: #fff; }
+.card-header.pingan { background: linear-gradient(135deg, #ea580c, #f97316); color: #fff; }
+.card-body { padding: 20px; }
+.card-body table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.card-body table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--gray-100);
+  vertical-align: top;
+}
+.card-body table td:first-child {
+  color: var(--gray-500);
+  white-space: nowrap;
+  font-weight: 500;
+  width: 110px;
+}
+.card-body table td:last-child { color: var(--gray-800); }
+.card-body table tr:last-child td { border-bottom: none; }
+
+/* Highlight cells */
+.highlight-green { color: var(--green-500) !important; font-weight: 600; }
+.highlight-red { color: var(--red-500) !important; }
+.highlight-amber { color: var(--amber-500) !important; font-weight: 600; }
+
+/* Collapsible */
+.collapsible { margin-bottom: 20px; }
+.collapse-btn {
+  width: 100%;
+  padding: 16px 20px;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gray-800);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all .2s;
+  box-shadow: var(--shadow-sm);
+}
+.collapse-btn:hover { border-color: var(--blue-400); background: var(--blue-50); }
+.collapse-btn .arrow { transition: transform .3s; font-size: 12px; color: var(--gray-500); }
+.collapse-btn.open .arrow { transform: rotate(180deg); }
+.collapse-content {
+  display: none;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 20px;
+}
+.collapse-content.show { display: block; }
+
+/* Coverage table */
+.coverage-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.coverage-table thead th {
+  background: var(--blue-800);
+  color: #fff;
+  padding: 12px 14px;
+  text-align: left;
+  font-weight: 600;
+}
+.coverage-table thead th:first-child { border-radius: 8px 0 0 0; }
+.coverage-table thead th:last-child { border-radius: 0 8px 0 0; }
+.coverage-table tbody td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--gray-100);
+  vertical-align: top;
+}
+.coverage-table tbody tr:nth-child(even) { background: var(--blue-50); }
+.coverage-table tbody td:first-child { font-weight: 500; color: var(--gray-700); white-space: nowrap; }
+.coverage-table .cat-row td {
+  background: var(--gray-100) !important;
+  font-weight: 700 !important;
+  color: var(--blue-800) !important;
+  padding: 10px 14px;
+  font-size: 15px;
+}
+.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+.badge-better { background: var(--green-100); color: var(--green-500); }
+.badge-worse { background: var(--red-100); color: var(--red-500); }
+.badge-neutral { background: var(--gray-100); color: var(--gray-500); }
+
+/* Pre-existing conditions table */
+.preexist-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.preexist-table thead th {
+  background: var(--blue-800);
+  color: #fff;
+  padding: 10px 14px;
+  text-align: left;
+}
+.preexist-table tbody td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--gray-100);
+}
+.preexist-table tbody td:nth-child(2), .preexist-table tbody td:nth-child(3) {
+  text-align: center;
+  font-weight: 600;
+}
+.preexist-table .cat-cell { font-weight: 600; background: var(--gray-100); color: var(--blue-800); }
+.exclude { color: var(--red-500); }
+.cover { color: var(--green-500); }
+
+/* Premium cards */
+.premium-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+.premium-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  text-align: center;
+  border-top: 4px solid;
+}
+.premium-card.zhongan { border-color: var(--blue-600); }
+.premium-card.pingan { border-color: #f97316; }
+.premium-card .label { font-size: 14px; color: var(--gray-500); margin-bottom: 4px; }
+.premium-card .price { font-size: 36px; font-weight: 800; margin: 8px 0; }
+.premium-card.zhongan .price { color: var(--blue-700); }
+.premium-card.pingan .price { color: #f97316; }
+.premium-card .unit { font-size: 14px; color: var(--gray-500); }
+.premium-card .note { font-size: 12px; color: var(--gray-500); margin-top: 10px; border-top: 1px solid var(--gray-100); padding-top: 10px; }
+
+/* Chart container */
+.chart-wrapper {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.chart-wrapper canvas { max-height: 400px; }
+
+/* Future premium table */
+.premium-future-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.premium-future-table thead th {
+  background: var(--blue-800);
+  color: #fff;
+  padding: 10px 14px;
+  text-align: center;
+}
+.premium-future-table thead th:first-child { text-align: left; }
+.premium-future-table tbody td {
+  padding: 10px 14px;
+  text-align: center;
+  border-bottom: 1px solid var(--gray-100);
+}
+.premium-future-table tbody td:first-child { text-align: left; font-weight: 500; }
+.premium-future-table tbody tr:nth-child(even) { background: var(--blue-50); }
+.premium-future-table .total-row td {
+  font-weight: 700;
+  background: var(--blue-100) !important;
+  border-top: 2px solid var(--blue-500);
+}
+
+/* Service comparison */
+.service-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.service-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+.service-card h4 { font-size: 16px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--gray-100); }
+.service-card.zhongan h4 { color: var(--blue-700); border-color: var(--blue-400); }
+.service-card.pingan h4 { color: #f97316; border-color: #f97316; }
+.service-card ul { list-style: none; padding: 0; }
+.service-card ul li {
+  padding: 7px 0;
+  font-size: 14px;
+  border-bottom: 1px solid var(--gray-50);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.service-card ul li::before { content: "✓"; color: var(--green-500); font-weight: 700; flex-shrink: 0; }
+.service-card ul li:last-child { border-bottom: none; }
+
+/* Recommendation box */
+.reco-box {
+  background: linear-gradient(135deg, var(--blue-50), #e0e7ff);
+  border: 1px solid var(--blue-400);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-top: 8px;
+}
+.reco-box h3 { color: var(--blue-800); font-size: 18px; margin-bottom: 16px; }
+.reco-box ul { padding-left: 20px; }
+.reco-box ul li { margin-bottom: 10px; font-size: 15px; line-height: 1.7; }
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--gray-500);
+  font-size: 12px;
+  border-top: 1px solid var(--gray-200);
+  margin-top: 32px;
+}
+.footer p { margin: 4px 0; }
+
+/* Info callout */
+.callout {
+  background: var(--amber-100);
+  border-left: 4px solid var(--amber-500);
+  padding: 12px 16px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 13px;
+  color: #92400e;
+  margin: 12px 0;
+}
+.callout.info { background: var(--blue-50); border-color: var(--blue-500); color: var(--blue-800); }
+
+/* Summary tags */
+.tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.tag {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.tag-blue { background: var(--blue-100); color: var(--blue-700); }
+.tag-green { background: var(--green-100); color: var(--green-500); }
+.tag-amber { background: var(--amber-100); color: #92400e; }
+.tag-red { background: var(--red-100); color: var(--red-500); }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ========== HEADER ========== -->
+<div class="header">
+  <h1>中高端医疗险方案对比</h1>
+  <div class="subtitle">众安众民保中高端2026 · 平安人生免健告中高端</div>
+  <div class="client-info">
+    <span>👩 女性客户</span>
+    <span>🎂 1969年10月出生</span>
+    <span>📅 当前年龄：56岁</span>
+    <span>📍 方案日期：2026年5月</span>
+  </div>
+</div>
+
+<!-- ========== 产品基本画像 ========== -->
+<div class="section">
+  <div class="section-title">一、产品基本画像</div>
+  <div class="compare-row">
+    <!-- 众安 -->
+    <div class="card">
+      <div class="card-header zhongan">
+        <span style="font-size:24px;">🛡️</span> 众安众民保中高端2026
+      </div>
+      <div class="card-body">
+        <table>
+          <tr><td>承保公司</td><td>众安在线财产保险股份有限公司</td></tr>
+          <tr><td>产品类型</td><td>中高端医疗险（1年期）</td></tr>
+          <tr><td>投保年龄</td><td>18-80周岁（可续保至105岁）</td></tr>
+          <tr><td>健康告知</td><td class="highlight-green">免健康告知</td></tr>
+          <tr><td>免赔额</td><td class="highlight-green">0元</td></tr>
+          <tr><td>总保额</td><td class="highlight-green">600万元</td></tr>
+          <tr><td>职业限制</td><td class="highlight-green">无限制</td></tr>
+          <tr><td>等待期</td><td>一般既往症90天 / 普通疾病30天</td></tr>
+          <tr><td>犹豫期</td><td>15天</td></tr>
+          <tr><td>家庭折扣</td><td>2人95折 / 3人9折 / 4人85折 / 5人+8折</td></tr>
+        </table>
+        <div class="tag-row">
+          <span class="tag tag-green">免健告</span>
+          <span class="tag tag-green">0免赔</span>
+          <span class="tag tag-blue">600万保额</span>
+          <span class="tag tag-green">不限职业</span>
+        </div>
+      </div>
+    </div>
+    <!-- 平安 -->
+    <div class="card">
+      <div class="card-header pingan">
+        <span style="font-size:24px;">🏦</span> 平安人生免健告中高端
+      </div>
+      <div class="card-body">
+        <table>
+          <tr><td>承保公司</td><td>中国平安财产保险股份有限公司</td></tr>
+          <tr><td>产品类型</td><td>中高端医疗险（1年期）</td></tr>
+          <tr><td>投保年龄</td><td>15-75周岁（可续保至100岁）</td></tr>
+          <tr><td>健康告知</td><td class="highlight-green">免健康告知</td></tr>
+          <tr><td>免赔额</td><td class="highlight-green">0元（分段赔付）</td></tr>
+          <tr><td>总保额</td><td>300万元</td></tr>
+          <tr><td>职业限制</td><td class="highlight-amber">1-6类（高危职业除外）</td></tr>
+          <tr><td>等待期</td><td class="highlight-green">30天（比众民保短）</td></tr>
+          <tr><td>犹豫期</td><td>10天</td></tr>
+          <tr><td>家庭折扣</td><td>2人及以上95折</td></tr>
+        </table>
+        <div class="tag-row">
+          <span class="tag tag-green">免健告</span>
+          <span class="tag tag-green">0免赔</span>
+          <span class="tag tag-blue">平安大品牌</span>
+          <span class="tag tag-amber">高危职业除外</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 保障责任对比 ========== -->
+<div class="section">
+  <div class="section-title">二、保障责任详细对比</div>
+
+  <!-- 一般医疗 -->
+  <div class="collapsible">
+    <button class="collapse-btn open" onclick="toggleCollapse(this)">
+      📋 一般医疗保障 &nbsp;<span style="font-weight:400;font-size:13px;color:var(--gray-500);">住院 / 特殊门诊 / 门诊手术 / 住院前后门急诊</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="collapse-content show">
+      <table class="coverage-table">
+        <thead>
+          <tr><th style="width:25%">保障项目</th><th style="width:37.5%">众安众民保中高端2026</th><th style="width:37.5%">平安人生免健告中高端</th></tr>
+        </thead>
+        <tbody>
+          <tr class="cat-row"><td colspan="3">基本框架</td></tr>
+          <tr>
+            <td>一般医疗保额</td>
+            <td><span class="badge badge-better">300万</span></td>
+            <td>300万</td>
+          </tr>
+          <tr>
+            <td>免赔额</td>
+            <td>0元</td>
+            <td>0元（分段赔付）</td>
+          </tr>
+          <tr>
+            <td>赔付比例</td>
+            <td>
+              0-2万：<strong>60%</strong><br>
+              2万以上：<strong>100%</strong>
+            </td>
+            <td>
+              0-1.5万：<strong>50%</strong><br>
+              1.5万以上：<strong>100%</strong>
+            </td>
+          </tr>
+          <tr>
+            <td>社保罚则<br><span style="font-weight:400;font-size:12px;color:var(--gray-500);">有社保身份但未用社保结算</span></td>
+            <td>2万以下<strong>30%</strong>；2万以上<strong>60%</strong></td>
+            <td>1.5万以下<strong>30%</strong>；1.5万以上<strong>60%</strong></td>
+          </tr>
+          <tr class="cat-row"><td colspan="3">住院相关</td></tr>
+          <tr>
+            <td>住院医疗</td>
+            <td>✅ 覆盖</td>
+            <td>✅ 覆盖</td>
+          </tr>
+          <tr>
+            <td>特殊门诊</td>
+            <td>✅ 覆盖</td>
+            <td>✅ 覆盖</td>
+          </tr>
+          <tr>
+            <td>门诊手术</td>
+            <td>✅ 覆盖</td>
+            <td>✅ 覆盖</td>
+          </tr>
+          <tr>
+            <td>住院前后门急诊</td>
+            <td>住院前后<strong>30天</strong></td>
+            <td>住院前后<strong>30天</strong></td>
+          </tr>
+          <tr>
+            <td>床位费限额</td>
+            <td><span class="badge badge-better">2,500元/天</span></td>
+            <td>2,000元/天</td>
+          </tr>
+          <tr>
+            <td>陪床费</td>
+            <td><span class="badge badge-better">1,000元/天</span></td>
+            <td>1,000元/天</td>
+          </tr>
+          <tr class="cat-row"><td colspan="3">限额项目</td></tr>
+          <tr>
+            <td>重建手术费</td>
+            <td>每次限额10万</td>
+            <td>每次限额10万</td>
+          </tr>
+          <tr>
+            <td>耐用医疗设备</td>
+            <td>累计限额10万</td>
+            <td>累计限额10万</td>
+          </tr>
+          <tr>
+            <td>外购药品</td>
+            <td><span class="badge badge-better">不限清单</span></td>
+            <td><span class="badge badge-better">不限清单</span></td>
+          </tr>
+          <tr>
+            <td>外购器械</td>
+            <td><span class="badge badge-better">不限清单</span></td>
+            <td><span class="badge badge-better">不限清单</span></td>
+          </tr>
+          <tr>
+            <td>人工器官</td>
+            <td><span class="badge badge-worse">部分除外</span>（除10种外不赔）</td>
+            <td><span class="badge badge-better">无除外限制</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout info" style="margin-top:16px;">
+        <strong>关键差异：</strong>小额赔付众安保得更多（2万以下60% vs 1.5万以下50%），但众安人工器官有排除条款；社保罚则两款分段逻辑一致（众安以2万为界、平安以1.5万为界，未用社保均降至30%/60%）。
+      </div>
+    </div>
+  </div>
+
+  <!-- 重疾医疗 -->
+  <div class="collapsible">
+    <button class="collapse-btn" onclick="toggleCollapse(this)">
+      🏥 重大疾病医疗保障 &nbsp;<span style="font-weight:400;font-size:13px;color:var(--gray-500);">120种重疾 / 特需升舱 / 质子重离子</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="collapse-content">
+      <table class="coverage-table">
+        <thead>
+          <tr><th style="width:25%">保障项目</th><th style="width:37.5%">众安众民保中高端2026</th><th style="width:37.5%">平安人生免健告中高端</th></tr>
+        </thead>
+        <tbody>
+          <tr class="cat-row"><td colspan="3">重疾医疗</td></tr>
+          <tr>
+            <td>重疾保额</td>
+            <td><span class="badge badge-better">300万</span></td>
+            <td>300万</td>
+          </tr>
+          <tr>
+            <td>重疾种类</td>
+            <td>100种重大疾病</td>
+            <td>120种重大疾病</td>
+          </tr>
+          <tr>
+            <td>免赔额</td>
+            <td>0元</td>
+            <td>0元</td>
+          </tr>
+          <tr>
+            <td>赔付比例</td>
+            <td>100%</td>
+            <td>100%</td>
+          </tr>
+          <tr>
+            <td>床位费</td>
+            <td><span class="badge badge-better">2,500元/天</span></td>
+            <td>2,000元/天</td>
+          </tr>
+          <tr>
+            <td>陪床费</td>
+            <td><span class="badge badge-better">1,000元/天</span></td>
+            <td>1,000元/天</td>
+          </tr>
+          <tr class="cat-row"><td colspan="3">特需升舱</td></tr>
+          <tr>
+            <td>重疾就医范围</td>
+            <td>
+              特需部 / 国际部 / VIP部<br>
+              + 183家指定民营医院
+            </td>
+            <td>
+              特需部 / 国际部 / VIP部<br>
+              + 102家指定民营医院
+            </td>
+          </tr>
+          <tr>
+            <td>特需无社保罚则</td>
+            <td>✅ <span class="highlight-green">100%赔付</span></td>
+            <td>✅ <span class="highlight-green">100%赔付</span></td>
+          </tr>
+          <tr>
+            <td>一般疾病可选特需</td>
+            <td><span class="badge badge-better">可选加油包（300万，2万免赔）</span></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>隐藏限制</td>
+            <td><span class="highlight-amber">需确诊"恶性肿瘤-重度"，原位癌不适用</span></td>
+            <td><span class="highlight-amber">需确诊重大疾病</span></td>
+          </tr>
+          <tr class="cat-row"><td colspan="3">癌症 / 质子重离子</td></tr>
+          <tr>
+            <td>质子重离子保额</td>
+            <td><span class="badge badge-better">300万</span></td>
+            <td>300万（4家指定）</td>
+          </tr>
+          <tr>
+            <td>质重医院</td>
+            <td><span class="badge badge-better">中国大陆全部合规机构，不限清单</span></td>
+            <td>4家指定机构</td>
+          </tr>
+          <tr>
+            <td>癌症特药</td>
+            <td><span class="badge badge-better">不限清单（含150种+7款CAR-T）</span></td>
+            <td>不限清单</td>
+          </tr>
+          <tr>
+            <td>基因检测</td>
+            <td>限额1万元</td>
+            <td>✅ 含在服务中</td>
+          </tr>
+          <tr class="cat-row"><td colspan="3">其他</td></tr>
+          <tr>
+            <td>重疾异地转诊</td>
+            <td>1万元（含1名亲属交通住宿）</td>
+            <td>1万元（飞机/火车无舱位限制）</td>
+          </tr>
+          <tr>
+            <td>救护车费用</td>
+            <td>1,000元</td>
+            <td>✅ 100%赔付（24小时内）</td>
+          </tr>
+          <tr>
+            <td>ICU住院津贴</td>
+            <td>—</td>
+            <td><span class="badge badge-better">500元/天（免赔3天，限30天）</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 特定疾病康复 -->
+  <div class="collapsible">
+    <button class="collapse-btn" onclick="toggleCollapse(this)">
+      🩺 特定疾病康复 & 慢病用药 &nbsp;<span style="font-weight:400;font-size:13px;color:var(--gray-500);">术后康复 / 三高慢病原研药</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="collapse-content">
+      <table class="coverage-table">
+        <thead>
+          <tr><th style="width:25%">保障项目</th><th style="width:37.5%">众安众民保中高端2026</th><th style="width:37.5%">平安人生免健告中高端</th></tr>
+        </thead>
+        <tbody>
+          <tr class="cat-row"><td colspan="3">术后康复</td></tr>
+          <tr>
+            <td>特定疾病康复保额</td>
+            <td><span class="badge badge-better">100万元</span></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>覆盖病种</td>
+            <td><span class="badge badge-better">16种（脑卒中、颅脑损伤、严重骨折、恶性肿瘤-重度等）</span></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>康复时效</td>
+            <td>确诊后<strong>180天内</strong></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>康复赔付</td>
+            <td>
+              专业康复医院：100%<br>
+              公立/指定民营：60%
+            </td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>康复医院网络</td>
+            <td>33家专业康复医院（健嘉康复、顾连医疗等）</td>
+            <td>—</td>
+          </tr>
+          <tr class="cat-row"><td colspan="3">慢病用药</td></tr>
+          <tr>
+            <td>慢病原研药</td>
+            <td><span class="badge badge-better">✅ 在线问诊+开方+送药<br>最高60%赔付，5,000元/年<br>每月1次，全年最多12次</span></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>互联网购药折扣</td>
+            <td>—</td>
+            <td><span class="badge badge-better">✅ 超低购药折扣</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout info" style="margin-top:16px;">
+        <strong>重大差异：</strong>众安中高端2026版新增强大的术后康复保障（100万保额、33家专业康复医院直付）和慢病原研药服务，这是平安人生完全不覆盖的领域。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 既往症清单 ========== -->
+<div class="section">
+  <div class="section-title">三、既往症清单对比</div>
+  <div class="callout info">
+    <strong>核心规则：</strong>两款产品均为"免健康告知"，一般既往症（非5大类严重既往症）责任内均可赔付。以下为严重既往症（<strong>不予赔付</strong>）对比。
+  </div>
+
+  <div class="collapsible">
+    <button class="collapse-btn open" onclick="toggleCollapse(this)">
+      ⚠️ 严重既往症清单（不予赔付）&nbsp;<span style="font-weight:400;font-size:13px;color:var(--gray-500);">点击展开详情</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="collapse-content show">
+      <table class="preexist-table">
+        <thead>
+          <tr><th style="width:22%">疾病类别</th><th style="width:10%">具体病种</th><th style="width:34%">众安众民保2026</th><th style="width:34%">平安人生免健告</th></tr>
+        </thead>
+        <tbody>
+          <tr class="cat-cell"><td colspan="4">A. 肿瘤类</td></tr>
+          <tr>
+            <td></td><td>恶性肿瘤（含原位癌、肉瘤、白血病、淋巴瘤）</td>
+            <td class="exclude">❌ 除外（新发可赔）</td>
+            <td class="exclude">❌ 除外（新发可赔）</td>
+          </tr>
+          <tr>
+            <td></td><td>颅内肿瘤或占位</td>
+            <td class="exclude">❌ 除外</td>
+            <td class="exclude">❌ 除外</td>
+          </tr>
+          <tr>
+            <td></td><td>高危结节（4级+/＞8mm肺结节/高危描述）</td>
+            <td class="exclude">❌ 除外（2026版新规）</td>
+            <td class="exclude">❌ 除外</td>
+          </tr>
+          <tr class="cat-cell"><td colspan="4">B. 肝肾疾病类</td></tr>
+          <tr>
+            <td></td><td>慢性肾病（CKD4期及以上）</td>
+            <td class="exclude">❌ 除外</td>
+            <td class="exclude">❌ 除外</td>
+          </tr>
+          <tr>
+            <td></td><td>肝硬化</td>
+            <td class="exclude">❌ 除外</td>
+            <td class="exclude">❌ 除外</td>
+          </tr>
+          <tr>
+            <td></td><td>肝衰竭</td>
+            <td class="exclude">❌ 除外</td>
+            <td class="exclude">❌ 除外</td>
+          </tr>
+          <tr class="cat-cell"><td colspan="4">C. 心脑血管及糖脂代谢疾病类</td></tr>
+          <tr>
+            <td></td><td>冠心病</td>
+            <td class="exclude">❌ 除外</td>
+            <td class="exclude">❌ 除外</td>
+          </tr>
+          <tr>
+            <td></td><td>心肌梗死</td>
+            <td class="exclude">❌ 除外</td>
+            <td class="exclude">❌ 除外</td>
+          </tr>
+          <tr>
+            <td></td><td>脑梗死 / 脑出血</td>
+            <td class="exclude">❌ 除外</td>
+            <td class="exclude">❌ 除外</td>
+          </tr>
+          <tr>
+            <td></td><td>心功能不全（Ⅲ级+）/ 心肌病 / 房颤房扑</td>
+            <td class="exclude">❌ 除外</td>
+            <td class="exclude">❌ 除外</td>
+          </tr>
+          <tr>
+            <td></td><td>主动脉夹层 / 心瓣膜病</td>
+            <td class="exclude">❌ 除外</td>
+            <td class="exclude">❌ 除外</td>
+          </tr>
+          <tr>
+            <td></td><td>高血压伴并发症</td>
+            <td class="exclude">❌ 除外（高血压及全部并发症均不保）</td>
+            <td class="exclude">❌ 除外</td>
+          </tr>
+          <tr>
+            <td></td><td>糖尿病伴并发症</td>
+            <td class="exclude">❌ 除外（糖尿病及全部并发症均不保）</td>
+            <td class="exclude">❌ 除外</td>
+          </tr>
+          <tr class="cat-cell"><td colspan="4">D. 肺部疾病类</td></tr>
+          <tr>
+            <td></td><td>慢性阻塞性肺病 / 呼吸衰竭 / 间质性肺病</td>
+            <td class="exclude">❌ 除外</td>
+            <td class="exclude">❌ 除外</td>
+          </tr>
+          <tr class="cat-cell"><td colspan="4">E. 其他类</td></tr>
+          <tr>
+            <td></td><td>帕金森病 / 阿尔兹海默症</td>
+            <td class="exclude">❌ 除外</td>
+            <td class="exclude">❌ 除外</td>
+          </tr>
+          <tr>
+            <td></td><td>动脉瘤 / 癫痫 / 瘫痪</td>
+            <td class="exclude">❌ 除外</td>
+            <td class="exclude">❌ 除外</td>
+          </tr>
+          <tr>
+            <td></td><td>再生障碍性贫血 / 骨髓增生异常综合征</td>
+            <td class="exclude">❌ 除外</td>
+            <td class="exclude">❌ 除外</td>
+          </tr>
+          <tr>
+            <td></td><td>胰腺炎 / 骨坏死</td>
+            <td class="exclude">❌ 除外</td>
+            <td class="exclude">❌ 除外</td>
+          </tr>
+          <tr>
+            <td></td><td>自身免疫性疾病</td>
+            <td class="exclude">❌ 除外（含罕见病）</td>
+            <td class="exclude">❌ 除外</td>
+          </tr>
+          <tr>
+            <td></td><td>脊髓/脊椎/脊柱/胸廓疾病</td>
+            <td class="exclude">❌ 除外</td>
+            <td class="exclude">❌ 除外</td>
+          </tr>
+          <tr>
+            <td></td><td>初次投保前已发生意外事故</td>
+            <td class="exclude">❌ 除外</td>
+            <td class="exclude">❌ 除外</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div>
+          <h4 style="color:var(--blue-700);font-size:15px;margin-bottom:8px;">🔵 众安中高端2026 特殊规则</h4>
+          <ul style="font-size:13px;color:var(--gray-700);padding-left:20px;">
+            <li style="margin-bottom:6px;">一般既往症等待期<strong>90天</strong>（比普通疾病多60天）</li>
+            <li style="margin-bottom:6px;">既往症药品仅限<strong>2025年12月31日前</strong>获批上市药品</li>
+            <li style="margin-bottom:6px;"><strong>8类指定疾病</strong>新保首年赔付<strong>30%</strong>（良性肿瘤/息肉/结石/痔疮/肛瘘/囊肿/增生/肺结核），次年恢复正常</li>
+            <li style="margin-bottom:6px;">高血压/糖尿病<strong>无并发症时</strong>可按一般既往症赔付</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="color:#f97316;font-size:15px;margin-bottom:8px;">🟠 平安人生 特殊规则</h4>
+          <ul style="font-size:13px;color:var(--gray-700);padding-left:20px;">
+            <li style="margin-bottom:6px;">免责条款<strong>比同类产品更窄</strong></li>
+            <li style="margin-bottom:6px;">✅ <strong>中医理疗</strong>可报销</li>
+            <li style="margin-bottom:6px;">✅ <strong>癌症中医治疗</strong>可报销</li>
+            <li style="margin-bottom:6px;">严重既往症的"并发症"同样不赔</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 12px;">
+    <div class="callout">
+      <strong>⚠️ 重要提示：</strong>两款产品在5大类严重既往症的排除范围高度一致，主要区别在执行细节——众安对既往症用药有时间窗口限制（2025.12.31前获批药品），并有8类指定疾病新保首年30%赔付规则；平安人生则免责条款更窄，中医理疗可报销。
+    </div>
+  </div>
+</div>
+
+<!-- ========== 保费对比 ========== -->
+<div class="section">
+  <div class="section-title">四、保费对比（当前 & 后续）</div>
+
+  <!-- Current premium cards -->
+  <div class="premium-grid">
+    <div class="premium-card zhongan">
+      <div class="label">众安众民保中高端2026</div>
+      <div class="price">3,108<span style="font-size:20px"> 元</span></div>
+      <div class="unit">/年（有社保 · 56-60岁）</div>
+    </div>
+    <div class="premium-card pingan">
+      <div class="label">平安人生免健告中高端</div>
+      <div class="price">3,329<span style="font-size:20px"> 元</span></div>
+      <div class="unit">/年（有社保 · 56-60岁）</div>
+    </div>
+  </div>
+
+  <!-- Chart -->
+  <div class="chart-wrapper">
+    <h3 style="font-size:16px;color:var(--gray-700);margin-bottom:16px;">📈 保费走势对比（56-100岁，有社保）</h3>
+    <canvas id="premiumChart"></canvas>
+  </div>
+
+  <!-- Future premium table -->
+  <div class="collapsible">
+    <button class="collapse-btn open" onclick="toggleCollapse(this)">
+      💰 后续保费表（每5年分段，有社保）&nbsp;<span style="font-weight:400;font-size:13px;color:var(--gray-500);">点击展开</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="collapse-content show">
+      <div style="overflow-x:auto;">
+        <table class="premium-future-table">
+          <thead>
+            <tr>
+              <th>年龄段</th>
+              <th>对应年份</th>
+              <th>众安众民保2026</th>
+              <th>平安人生免健告</th>
+              <th>年差额</th>
+              <th>累计差额</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>56-60岁</td>
+              <td>2026-2030</td>
+              <td>3,108元/年</td>
+              <td>3,329元/年</td>
+              <td style="color:var(--green-500);">众安低221</td>
+              <td style="color:var(--green-500);">-1,105</td>
+            </tr>
+            <tr>
+              <td>61-65岁</td>
+              <td>2031-2035</td>
+              <td>3,886元/年</td>
+              <td>4,281元/年</td>
+              <td style="color:var(--red-500);">平安高395</td>
+              <td style="color:var(--red-500);">-3,080</td>
+            </tr>
+            <tr>
+              <td>66-70岁</td>
+              <td>2036-2040</td>
+              <td>4,706元/年</td>
+              <td>5,184元/年</td>
+              <td style="color:var(--red-500);">平安高478</td>
+              <td style="color:var(--red-500);">-5,470</td>
+            </tr>
+            <tr>
+              <td>71-75岁</td>
+              <td>2041-2045</td>
+              <td>5,508元/年</td>
+              <td>8,024元/年</td>
+              <td style="color:var(--red-500);">平安高2,516</td>
+              <td style="color:var(--red-500);">-18,050</td>
+            </tr>
+            <tr>
+              <td>76-80岁</td>
+              <td>2046-2050</td>
+              <td>6,296元/年</td>
+              <td>9,172元/年</td>
+              <td style="color:var(--red-500);">平安高2,876</td>
+              <td style="color:var(--red-500);">-32,430</td>
+            </tr>
+            <tr class="total-row">
+              <td colspan="2">56-80岁 <strong>25年累计</strong></td>
+              <td><strong>117,520 元</strong></td>
+              <td><strong>149,950 元</strong></td>
+              <td colspan="2"><strong style="color:var(--red-500);">平安多付 32,430 元</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:12px;">
+        <strong>关键发现：</strong>60岁前两款差距不大（年差额221元）；60岁后平安人生保费快速攀升，71-75岁年差额达2,516元，76-80岁达2,876元。<strong>56-80岁累计平安多付32,430元，众安中高端2026具有显著的长期保费优势。</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 附加服务 ========== -->
+<div class="section">
+  <div class="section-title">五、附加服务对比</div>
+  <div class="service-list">
+    <div class="service-card zhongan">
+      <h4>🛡️ 众安众民保2026（18项）</h4>
+      <ul>
+        <li>三甲图文问诊服务</li>
+        <li>臻选健康管理服务（4选1）</li>
+        <li>医疗垫付服务</li>
+        <li><strong>住院护工服务（全年1次，单次最长5天）</strong></li>
+        <li>就医陪诊（门诊陪诊 + 住院陪诊）</li>
+        <li>e享安康服务（门对门转运+直付）</li>
+        <li>e享外购药服务</li>
+        <li>重疾名医视频联诊</li>
+        <li>重疾绿通（主任版）</li>
+        <li>重疾同城就医接送</li>
+        <li>重疾特需直付服务</li>
+        <li>预留高端病房</li>
+        <li>重大疾病住院护工服务</li>
+        <li>国内质子重离子就医协助</li>
+        <li>用药前基因检测</li>
+        <li>肿瘤特药直付服务</li>
+        <li>购药直赔服务</li>
+        <li>院后居家康复（线上评估+上门康复2次）</li>
+      </ul>
+    </div>
+    <div class="service-card pingan">
+      <h4>🏦 平安人生免健告（10项，英仕健康）</h4>
+      <ul>
+        <li>住院/门诊就医绿通</li>
+        <li>MDT多学科会诊 / 海外专家二诊</li>
+        <li>全程陪同免现金住院服务</li>
+        <li>恶性肿瘤基因检测</li>
+        <li>特定药品院外药房直付</li>
+        <li>术后居家康护服务</li>
+        <li>临床前沿治疗直通车</li>
+        <li>互联网超低购药折扣</li>
+        <li>肿瘤类器官药敏测试</li>
+        <li><strong>护工3天服务（全年累计3天，仅限重疾）</strong></li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout info" style="margin-top:16px;">
+    <strong>服务对比小结：</strong>众安以18项 vs 平安10项在数量上占优，且"住院护工5天（不限病种）"比平安"重疾护工3天"更实用；平安的MDT多学科会诊/海外二诊和肿瘤类器官药敏测试为独有高端项目。
+  </div>
+</div>
+
+<!-- ========== 综合建议 ========== -->
+<div class="section">
+  <div class="section-title">六、综合评价与建议</div>
+
+  <div class="compare-row">
+    <div class="card">
+      <div class="card-header zhongan">🔵 众安众民保2026 优势</div>
+      <div class="card-body">
+        <ul style="padding-left:20px;font-size:14px;line-height:2;">
+          <li><strong>保额更高：</strong>600万 vs 300万</li>
+          <li><strong>小额报销更优：</strong>2万以下60% vs 1.5万以下50%</li>
+          <li><strong>术后康复保障：</strong>100万保额+33家专业康复医院</li>
+          <li><strong>慢病原研药：</strong>在线问诊+送药，全年最高5,000元</li>
+          <li><strong>质重医院不限清单</strong></li>
+          <li><strong>一般疾病可选特需加油包</strong></li>
+          <li><strong>长期保费更低：</strong>60岁后差距拉大，25年可省32,430元</li>
+          <li><strong>增值服务更多：</strong>18项 vs 10项</li>
+          <li><strong>护工服务更强：</strong>5天/次（不限病种）vs 3天（仅限重疾）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header pingan">🟠 平安人生免健告 优势</div>
+      <div class="card-body">
+        <ul style="padding-left:20px;font-size:14px;line-height:2;">
+          <li><strong>平安大品牌：</strong>理赔网络覆盖更广，品牌信任度高</li>
+          <li><strong>等待期更短：</strong>30天 vs 90天（一般既往症）</li>
+          <li><strong>免责条款更窄：</strong>中医理疗、癌症中医治疗可报销</li>
+          <li><strong>人工器官无限制</strong></li>
+          <li><strong>ICU住院津贴：</strong>500元/天</li>
+          <li><strong>MDT多学科会诊/海外二诊：</strong>高端独有服务</li>
+          <li><strong>肿瘤类器官药敏测试：</strong>精准医疗支持</li>
+          <li><strong>互联网购药折扣</strong></li>
+          <li><strong>既往症无药品时间窗口限制</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="reco-box" style="margin-top:20px;">
+    <h3>📝 综合建议</h3>
+    <ul>
+      <li><strong>如果客户关注长期性价比和全面保障：</strong>推荐众安众民保中高端2026 —— 保额更高（600万）、有术后康复和慢病用药两大独有保障、长期保费累计可节省32,430元、增值服务更丰富。</li>
+      <li><strong>如果客户偏好大品牌和服务稳定性：</strong>平安人生免健告有平安品牌背书，免责条款更窄（中医理疗可报），且MDT会诊和海外二诊为独有高端服务。但需关注60岁后保费快速攀升的问题。</li>
+      <li><strong>如果客户已有结节/高血压/糖尿病（无并发症）：</strong>两款产品均可投保，一般既往症可赔付。众安2026需注意高危结节（4级/＞8mm肺结节）新规和指定的8类疾病新保首年30%赔付规则；平安人生则无此限制。</li>
+      <li><strong>关键风险提示：</strong>两款产品均<strong>非保证续保</strong>，每年需重新审核。建议客户关注产品后续续保稳定性，并建议每年续保时保持保单连续性，避免中断后重新核保。</li>
+      <li><strong>如客户子女尚未配置：</strong>可考虑家庭单投保（众安最高85折），降低整体保费。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="footer">
+  <p>明亚保险经纪 · 雍梦杰（MDRT）</p>
+  <p>本方案对比仅供参考，具体责任和费率以保险公司正式条款和投保时报价为准</p>
+  <p>数据来源：众安保险官方页面、平安财险慧择网产品页、知乎/百家号公开测评</p>
+  <p>制作日期：2026年5月25日 | 适用于56岁女性（1969年10月出生）</p>
+</div>
+
+</div><!-- /container -->
+
+<script>
+// Collapsible toggle
+function toggleCollapse(btn) {
+  btn.classList.toggle('open');
+  var content = btn.nextElementSibling;
+  content.classList.toggle('show');
+}
+
+// Premium chart
+(function() {
+  var ctx = document.getElementById('premiumChart').getContext('2d');
+
+  // Data points from official rate tables (有社保)
+  var ages = [56,60,65,70,75,80,85,90,95,100];
+  var zhonganData = [3108,3108,3886,4706,5508,6296,7086,7918,8990,9998];
+  var pinganData = [3329,3329,4281,5184,8024,9172,10323,11535,13097,14566];
+
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ages.map(function(a) { return a + '岁'; }),
+      datasets: [
+        {
+          label: '众安众民保中高端2026',
+          data: zhonganData,
+          borderColor: '#2563eb',
+          backgroundColor: 'rgba(37,99,235,.08)',
+          borderWidth: 3,
+          fill: true,
+          tension: .3,
+          pointRadius: 5,
+          pointHoverRadius: 7,
+          pointBackgroundColor: '#2563eb'
+        },
+        {
+          label: '平安人生免健告中高端',
+          data: pinganData,
+          borderColor: '#f97316',
+          backgroundColor: 'rgba(249,115,22,.08)',
+          borderWidth: 3,
+          fill: true,
+          tension: .3,
+          pointRadius: 5,
+          pointHoverRadius: 7,
+          pointBackgroundColor: '#f97316'
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      interaction: {
+        intersect: false,
+        mode: 'index'
+      },
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            usePointStyle: true,
+            padding: 24,
+            font: { size: 13 }
+          }
+        },
+        tooltip: {
+          callbacks: {
+            label: function(ctx) {
+              return ctx.dataset.label + ': ¥' + ctx.parsed.y.toLocaleString() + '/年';
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          title: {
+            display: true,
+            text: '年龄',
+            font: { size: 13, weight: 'bold' }
+          },
+          grid: { display: false }
+        },
+        y: {
+          title: {
+            display: true,
+            text: '年保费（元）',
+            font: { size: 13, weight: 'bold' }
+          },
+          ticks: {
+            callback: function(v) { return '¥' + v.toLocaleString(); }
+          },
+          min: 0
+        }
+      }
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
